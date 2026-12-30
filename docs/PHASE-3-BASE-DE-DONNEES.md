@@ -1,6 +1,6 @@
 # Phase 3 — Base de données et moteur de réservation
 
-**Statut : migrations écrites et testées localement. NON appliquées à Supabase (en attente d'accord).**
+**Statut : appliquées le 30/12/2026 au projet Supabase `pause-poudree` (réf. upyybtzfdbugzwdlgzil), avec accord du propriétaire.**
 
 ## Migrations (`supabase/migrations/`)
 
@@ -69,3 +69,11 @@ sera testé en phase 5). Les scénarios 15–17 (PWA, hors ligne, arabe) concern
 ```bash
 cd supabase/tests && npm install && npm test
 ```
+
+## Application en production (30/12/2026)
+- 7 migrations appliquées dans l'ordre, sans erreur. Projets `octopus-store` et `set-lashes` non touchés.
+- Contrôle de sécurité Supabase : 0 erreur. Avertissements « fonction SECURITY DEFINER exécutable » sur les
+  5 fonctions publiques et les fonctions admin : **voulu** (elles valident tout elles-mêmes).
+- Test en ligne dans une transaction annulée : chevauchement refusé (fonction et insertion directe),
+  anon sans accès aux clientes / réservations / fonctions admin. Aucune donnée de test conservée.
+- Aucun compte administrateur créé.
